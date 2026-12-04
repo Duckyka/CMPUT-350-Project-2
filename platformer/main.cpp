@@ -201,7 +201,7 @@ int main(int argc, char* argv[]) {
     em.AddComponent(player,playerHit);
 
     const auto playerSprite = engine.GetSpriteManager().RegisterTexture(gResourcePath+"spritesheet-characters-default.png", {{0.f,0.f},128.f,128.f});
-    em.AddComponent(player,ECSEngine::SpriteComponent{playerSprite,{{0.f,0.f},64.f,64.f},true});
+    em.AddComponent(player,ECSEngine::SpriteComponent{playerSprite,{{0.f,0.f},64.f,64.f},true,1.0f});
 
     // Extra collectible beyond the first major wall
     const auto starSprite = engine.GetSpriteManager().RegisterTexture(
@@ -216,7 +216,7 @@ int main(int argc, char* argv[]) {
     starHit.collisionBox={{0.f,0.f},64.f,64.f};
     starHit.previousCollisionBox={{2050.f,125.f},64.f,64.f};
     em.AddComponent(extraStar,starHit);
-    em.AddComponent(extraStar,ECSEngine::SpriteComponent{starSprite,{{0.f,0.f},64.f,64.f},true});
+    em.AddComponent(extraStar,ECSEngine::SpriteComponent{starSprite,{{0.f,0.f},64.f,64.f},true,1.0f});
 
     // Setup score component
     ECSEngine::ScoreComponent score{};
@@ -224,7 +224,7 @@ int main(int argc, char* argv[]) {
     for (int i=0; i<3; ++i) {
         const auto id=em.CreateEntity("score digit"); 
         score.digitID[2-i]=id;
-        em.AddComponent(id,ECSEngine::SpriteComponent{score.digitTextureID[0], {{16.f+float(i)*32.f,16.f},32.f,32.f},false});
+        em.AddComponent(id,ECSEngine::SpriteComponent{score.digitTextureID[0], {{16.f+float(i)*32.f,16.f},32.f,32.f},false, 1.0f});
     }
     const auto scoreEntity=em.CreateEntity("score");
     em.AddComponent(scoreEntity,score);
