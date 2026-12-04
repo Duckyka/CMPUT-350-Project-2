@@ -23,10 +23,10 @@ public:
 	float GetWorldScale() const;
 
 	float WindowToWorld(float x) const;
-	float WorldToWindow(float x) const;
+	float WorldToWindow(float x, float mParallaxScale) const;
 	Rect WindowToWorld(const Rect &rect) const;
-	Rect WorldToWindow(const Rect &rect) const;
-	Point2D WorldToWindow(const Point2D &pt) const;
+	Rect WorldToWindow(const Rect &rect, float mParallaxScale) const;
+	Point2D WorldToWindow(const Point2D &pt, float mParallaxScale) const;
 	Point2D WindowToWorld(const Point2D &pt) const;
 
 	void DebugDrawRect(const Rect &r, int red, int green, int blue, int alpha = 255);

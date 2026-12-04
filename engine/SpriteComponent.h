@@ -17,6 +17,9 @@ public:
     SpriteID textureID;
     Rect bounds;
     bool worldSpace;  // If false, this sprite is drawn in screen space instead of world space
+    float parallaxScale; // Or maybe the layer itself
+    std::string shaderName;
+
 private:
 };
 

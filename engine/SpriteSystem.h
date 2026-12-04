@@ -41,7 +41,7 @@ public:
                     bounds.topLeft.y += locations.mStorage[i].loc.y;    //add y coord
                 }
                 if (sprite.worldSpace) { //if in world
-                    bounds = window.WorldToWindow(bounds); //convert coords to world
+                    bounds = window.WorldToWindow(bounds, sprite.parallaxScale); //convert coords to world
                 }
                 const auto local = spriteObject.getLocalBounds(); //get sprite bounds
                 if (local.size.x <= 0.f || local.size.y <= 0.f) continue; //if invalid, skip
