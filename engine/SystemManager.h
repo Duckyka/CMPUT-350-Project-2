@@ -21,7 +21,18 @@ public:
 template <typename... Components>
 class SystemManager {
 public:
-    bool Run(EngineView<Components...>* scene)
+    bool Run(EngineView<Components...>* engine)
+    {
+        for (auto& system : mSystems) {
+            if (system->Run(engine) == kExit)  // system wants to exit
+            {
+                std::cout << system->GetName() << " requested exit from system manager\n";
+                return false;
+            }
+        }
+        return true;
+    }
+    bool Run(SceneView<Components...>* scene)
     {
         for (auto& system : mSystems) {
             if (system->Run(scene) == kExit)  // system wants to exit
