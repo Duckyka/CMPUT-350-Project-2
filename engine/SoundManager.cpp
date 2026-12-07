@@ -26,6 +26,7 @@ void SoundManager::RegisterSound(const std::string& soundPath, const std::string
 /// @param soundName 
 /// @return Returns the sound after it is played. 
 sf::Sound& SoundManager::GetSound(const std::string& soundName) {
+    assert(mSoundInstances.find(soundName) != mSoundInstances.end());
     auto& sound = mSoundInstances.at(soundName);
     sound.play();
     return sound;

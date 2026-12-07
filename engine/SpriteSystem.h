@@ -2,6 +2,7 @@
 
 #include <bitset>
 #include <unordered_map>
+#include <chrono>
 
 #include "CameraComponent.h"
 #include "EntityManager.h"
@@ -29,6 +30,7 @@ public:
         auto& spriteStorage = entityManager.template GetComponentStorage<SpriteComponent>();
         auto& locations = entityManager.template  GetComponentStorage<LocationComponent>();
         auto& window = engine->GetWindowManager();
+        auto& shaderManager = engine->GetShaderManager();
         
         for (size_t i = 0; i < spriteStorage.mStorage.size(); i++)
         {
@@ -41,13 +43,21 @@ public:
                     bounds.topLeft.y += locations.mStorage[i].loc.y;    //add y coord
                 }
                 if (sprite.worldSpace) { //if in world
-                    bounds = window.WorldToWindow(bounds); //convert coords to world
+                    bounds = window.WorldToWindow(bounds, sprite.parallaxScale); //convert coords to world
                 }
                 const auto local = spriteObject.getLocalBounds(); //get sprite bounds
                 if (local.size.x <= 0.f || local.size.y <= 0.f) continue; //if invalid, skip
                 spriteObject.setPosition(sf::Vector2f(bounds.topLeft.x, bounds.topLeft.y)); //set pos of sprite
                 spriteObject.setScale(sf::Vector2f(bounds.width / local.size.x, bounds.height / local.size.y)); //scale sprite
-                window.GetWindow()->draw(spriteObject); //draw sprite
+                if (sprite.shaderName != "")    //draw sprite
+                {
+                    // auto& shader = shaderManager.GetShader(sprite.shaderName);
+                    // std::chrono::duration<float> duration = std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::steady_clock::now() - engine->GetStartTime());
+                    // shader->setUniform("u_resolution", sf::Glsl::Vec2{sprite.bounds});
+                    // shader->setUniform("u_time", duration);
+                    window.GetWindow()->draw(spriteObject, shaderManager.GetShader(sprite.shaderName));
+                }
+                else { window.GetWindow()->draw(spriteObject); } //draw sprite
             } } 
     return kContinue; }
 };

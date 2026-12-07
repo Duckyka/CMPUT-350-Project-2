@@ -66,7 +66,9 @@ public:
                 sprite.textureID = spawnStorage.spawnTextureID; // set texture
                 sprite.bounds = {{0.f, 0.f}, width, height};  // set sprite size
                 sprite.worldSpace = true;  // draw the sprite in world coordinates
-                entityManager.template AddComponent<SpriteComponent>(star, sprite);  // add sprite component
+                sprite.parallaxScale = 1.0f;
+                //sprite.shaderName = "shader1";
+                entityManager.template AddComponent<>(star, sprite);  // add sprite component
             }
         }
     return kContinue; } //engine

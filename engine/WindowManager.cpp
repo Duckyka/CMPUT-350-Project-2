@@ -75,7 +75,7 @@ Point2D WindowManager::WindowToWorld(const Point2D& pt) const
 /// @brief Converts world coordinates to window coordinates, given a Rect. 
 /// @param rect 
 /// @return Returns Rect in window coordinates. 
-Rect WindowManager::WorldToWindow(const Rect& rect) const
+Rect WindowManager::WorldToWindow(const Rect& rect, float mParallaxScale) const
 {
     return Rect{{(rect.topLeft.x - (mWorldCenter.x - ((mWindow->getSize().x * 0.5f) * mWorldUnitsPerPixel))) / mWorldUnitsPerPixel,
                   (rect.topLeft.y - (mWorldCenter.y - ((mWindow->getSize().y * 0.5f) * mWorldUnitsPerPixel))) / mWorldUnitsPerPixel}, 
@@ -85,7 +85,7 @@ Rect WindowManager::WorldToWindow(const Rect& rect) const
 /// @brief Converts world coordinates to window coordinates, given a Point2D. 
 /// @param pt 
 /// @return Returns Point2D in window coordinates. 
-Point2D WindowManager::WorldToWindow(const Point2D& pt) const
+Point2D WindowManager::WorldToWindow(const Point2D& pt, float mParallaxScale) const
 {
     return {(pt.x - (mWorldCenter.x - ((mWindow->getSize().x * 0.5f) * mWorldUnitsPerPixel))) / mWorldUnitsPerPixel, 
             (pt.y - (mWorldCenter.y - ((mWindow->getSize().y * 0.5f) * mWorldUnitsPerPixel))) / mWorldUnitsPerPixel};
@@ -145,6 +145,6 @@ float WindowManager::WindowToWorld(float x) const { return x * mWorldUnitsPerPix
 /// @brief Given a float x, converts this calue, given in world units, to window units. 
 /// @param x 
 /// @return Returns a float value in window units. 
-float WindowManager::WorldToWindow(float x) const { return x / mWorldUnitsPerPixel; }
+float WindowManager::WorldToWindow(float x, float mParallaxScale) const { return x / mWorldUnitsPerPixel; }
 
 }  // namespace ECSEngine
