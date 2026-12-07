@@ -24,8 +24,10 @@ namespace ECSEngine {
 
 	sf::Shader* ShaderManager::GetShader(const std::string &shaderName)
     {
+        
         assert(mShaders.find(shaderName) != mShaders.end());
-        return &mShaders.at(shaderName);
+        auto index = mShaders.find(shaderName);
+        return &index->second;
     }
 
 }  // namespace ECSEngine
