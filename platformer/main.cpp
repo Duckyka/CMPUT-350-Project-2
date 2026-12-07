@@ -20,7 +20,7 @@
 #include "SpriteManager.h"
 #include "SpriteSystem.h"
 
-std::string gResourcePath = "../assets/";
+std::string gResourcePath = "./assets/";
 #define COMPONENTS                                                                             \
     ECSEngine::LocationComponent, ECSEngine::MovementComponent, ECSEngine::CollisionComponent, \
         ECSEngine::SpriteComponent, ECSEngine::SpawnComponent, ECSEngine::CameraComponent,     \
@@ -224,7 +224,7 @@ int main(int argc, char* argv[]) {
     for (int i=0; i<3; ++i) {
         const auto id=em.CreateEntity("score digit"); 
         score.digitID[2-i]=id;
-        em.AddComponent(id,ECSEngine::SpriteComponent{score.digitTextureID[0], {{16.f+float(i)*32.f,16.f},32.f,32.f},false, 1.0f});
+        em.AddComponent(id,ECSEngine::SpriteComponent{score.digitTextureID[0], {{16.f+float(i)*32.f,16.f},32.f,32.f},false, 1.0f, "shader2.frag"});
     }
     const auto scoreEntity=em.CreateEntity("score");
     em.AddComponent(scoreEntity,score);

@@ -33,6 +33,7 @@ SpriteID SpriteManager::RegisterTexture(const std::string& texturePath, const Re
 /// @param id 
 /// @return Returns a sprite reference. 
 sf::Sprite& SpriteManager::GetSprite(SpriteID id) {
+    assert(mSprites.size() >= id);
     return mSprites.at(id);
 }
 

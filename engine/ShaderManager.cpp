@@ -2,6 +2,8 @@
 #include "ShaderManager.h"
 #include <algorithm>
 #include <unordered_map>
+#include <filesystem>
+#include <cassert>
 
 
 namespace ECSEngine {
@@ -16,12 +18,13 @@ namespace ECSEngine {
         else
         {
             // Creates and inserts a new Fragment shader into the unordered map mShaders. 
-            mShaders.try_emplace(shaderName, shaderPath, sf::Shader::Type::Fragment);
+            mShaders.try_emplace(shaderName, std::filesystem::path(shaderPath), sf::Shader::Type::Fragment);
         }
     }
 
 	sf::Shader* ShaderManager::GetShader(const std::string &shaderName)
     {
+        assert(mShaders.find(shaderName) != mShaders.end());
         return &mShaders.at(shaderName);
     }
 

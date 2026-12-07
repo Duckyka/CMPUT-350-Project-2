@@ -17,6 +17,7 @@
 #include "WindowManager.h"
 #include <SFML/Graphics.hpp>
 #include <SFML/Window.hpp>
+#include "ShaderManager.h"
 
 namespace ECSEngine {
 
@@ -28,6 +29,7 @@ public:
     virtual SpriteManager& GetSpriteManager() = 0;
     virtual EntityManager<Components...>& GetEntityManager() = 0;
     virtual WindowManager& GetWindowManager() = 0;
+    virtual ShaderManager& GetShaderManager() = 0;
 };
 
 template <typename... Components>
@@ -43,6 +45,7 @@ public:
     EntityManager<Components...>& GetEntityManager() override { return mEntityManager; }
     WindowManager& GetWindowManager() override { return mWindowManager; }
     SystemManager<Components...>& GetSystemManager() { return mSystemManager; }
+    ShaderManager& GetShaderManager() override { return mShaderManager; }
 
 private:
     bool ProcessEvents();
@@ -53,6 +56,7 @@ private:
     SpriteManager mSpriteManager;
     SoundManager mSoundManager;
     WindowManager mWindowManager;
+    ShaderManager mShaderManager;
 
     // For debugging - pause and step the engine
     bool running, step;
