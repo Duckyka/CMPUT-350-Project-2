@@ -2,6 +2,7 @@
 
 #include <bitset>
 #include <unordered_map>
+#include <chrono>
 
 #include "CameraComponent.h"
 #include "EntityManager.h"
@@ -48,7 +49,14 @@ public:
                 if (local.size.x <= 0.f || local.size.y <= 0.f) continue; //if invalid, skip
                 spriteObject.setPosition(sf::Vector2f(bounds.topLeft.x, bounds.topLeft.y)); //set pos of sprite
                 spriteObject.setScale(sf::Vector2f(bounds.width / local.size.x, bounds.height / local.size.y)); //scale sprite
-                if (sprite.shaderName != "") { window.GetWindow()->draw(spriteObject, shaderManager.GetShader(sprite.shaderName)); } //draw sprite
+                if (sprite.shaderName != "")    //draw sprite
+                {
+                    // auto& shader = shaderManager.GetShader(sprite.shaderName);
+                    // std::chrono::duration<float> duration = std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::steady_clock::now() - engine->GetStartTime());
+                    // shader->setUniform("u_resolution", sf::Glsl::Vec2{sprite.bounds});
+                    // shader->setUniform("u_time", duration);
+                    window.GetWindow()->draw(spriteObject, shaderManager.GetShader(sprite.shaderName));
+                }
                 else { window.GetWindow()->draw(spriteObject); } //draw sprite
             } } 
     return kContinue; }

@@ -1,6 +1,7 @@
 #pragma once
 
 #include <vector>
+#include <chrono>
 
 #include "CameraComponent.h"
 #include "CollisionComponent.h"
@@ -30,6 +31,7 @@ public:
     virtual EntityManager<Components...>& GetEntityManager() = 0;
     virtual WindowManager& GetWindowManager() = 0;
     virtual ShaderManager& GetShaderManager() = 0;
+    //virtual std::chrono::time_point GetStartTime() = 0;
 };
 
 template <typename... Components>
@@ -46,6 +48,7 @@ public:
     WindowManager& GetWindowManager() override { return mWindowManager; }
     SystemManager<Components...>& GetSystemManager() { return mSystemManager; }
     ShaderManager& GetShaderManager() override { return mShaderManager; }
+    //std::chrono::time_point GetStartTime() override { return startTime; }
 
 private:
     bool ProcessEvents();
@@ -57,6 +60,8 @@ private:
     SoundManager mSoundManager;
     WindowManager mWindowManager;
     ShaderManager mShaderManager;
+
+    //std::chrono::time_point startTime;
 
     // For debugging - pause and step the engine
     bool running, step;
@@ -80,6 +85,7 @@ void ECSEngine<Components...>::Run()
 {
     while (mWindowManager.GetWindow()->isOpen() && running)
     {
+        //startTime = std::chrono::steady_clock::now();
         if (!ProcessEvents())
         {
             break;

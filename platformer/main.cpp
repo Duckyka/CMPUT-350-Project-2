@@ -20,7 +20,7 @@
 #include "SpriteManager.h"
 #include "SpriteSystem.h"
 
-std::string gResourcePath = "./assets/";
+std::string gResourcePath = "../assets/";
 #define COMPONENTS                                                                             \
     ECSEngine::LocationComponent, ECSEngine::MovementComponent, ECSEngine::CollisionComponent, \
         ECSEngine::SpriteComponent, ECSEngine::SpawnComponent, ECSEngine::CameraComponent,     \
@@ -181,6 +181,11 @@ int main(int argc, char* argv[]) {
     sound.RegisterSound(gResourcePath+"footstep_snow_001.ogg","wall");
     sound.RegisterSound(gResourcePath+"sfx_gem.ogg","star");
 
+    //Load Shaders
+    auto& shaderManager = engine.GetShaderManager();
+    shaderManager.RegisterShader(gResourcePath+"shader1.frag", "shader1");
+    shaderManager.RegisterShader(gResourcePath+"shader2.frag", "shader2");
+
     // Load maps
     LoadMap(engine,gResourcePath,"sky.map");
     LoadMap(engine,gResourcePath,"world.map");
@@ -224,7 +229,7 @@ int main(int argc, char* argv[]) {
     for (int i=0; i<3; ++i) {
         const auto id=em.CreateEntity("score digit"); 
         score.digitID[2-i]=id;
-        em.AddComponent(id,ECSEngine::SpriteComponent{score.digitTextureID[0], {{16.f+float(i)*32.f,16.f},32.f,32.f},false, 1.0f, "shader2.frag"});
+        em.AddComponent(id,ECSEngine::SpriteComponent{score.digitTextureID[0], {{16.f+float(i)*32.f,16.f},32.f,32.f},false, 1.0f});//, "shader2"});
     }
     const auto scoreEntity=em.CreateEntity("score");
     em.AddComponent(scoreEntity,score);
