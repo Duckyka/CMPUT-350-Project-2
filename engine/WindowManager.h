@@ -23,7 +23,7 @@ public:
 	float GetWorldScale() const;
 
 	float WindowToWorld(float x) const;
-	float WorldToWindow(float x, float mParallaxScale) const;
+	float WorldToWindow(float x) const;
 	Rect WindowToWorld(const Rect &rect) const;
 	Rect WorldToWindow(const Rect &rect, float mParallaxScale) const;
 	Point2D WorldToWindow(const Point2D &pt, float mParallaxScale) const;

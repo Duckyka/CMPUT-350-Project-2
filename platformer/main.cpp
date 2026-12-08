@@ -43,7 +43,7 @@ using Engine = ECSEngine::ECSEngine<COMPONENTS>;
  * The prompt and evaluation are documented in ABOUT.TXT.
  */
 void LoadMap(Engine& engine, const std::string& path,  
-             const std::string& file) {
+             const std::string& file, float parallax = 1.0f) {
     std::ifstream input(path + file);
     if (!input)
         throw std::runtime_error("Missing map: " + path + file);
@@ -127,10 +127,11 @@ void LoadMap(Engine& engine, const std::string& path,
 
             entities.AddComponent(
                 entity, ECSEngine::LocationComponent{position});
+            
             entities.AddComponent(
                 entity, ECSEngine::SpriteComponent{
                     found->second.sprite,
-                    {{0.f,0.f},float(tileW),float(tileH)},true
+                    {{0.f,0.f},float(tileW),float(tileH)},true, parallax
                 });
 
             if (dictionary == 2 &&
@@ -187,8 +188,9 @@ int main(int argc, char* argv[]) {
     shaderManager.RegisterShader(gResourcePath+"shader2.frag", "shader2");
 
     // Load maps
-    LoadMap(engine,gResourcePath,"sky.map");
-    LoadMap(engine,gResourcePath,"world.map");
+    LoadMap(engine,gResourcePath,"mountains.map", 0.2f);
+    LoadMap(engine,gResourcePath,"sky.map", 0.5f);
+    LoadMap(engine,gResourcePath,"world.map", 1.0f);
 
     // Place player
     auto& em = engine.GetEntityManager();
