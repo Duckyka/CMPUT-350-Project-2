@@ -157,7 +157,7 @@ void LoadMap(Engine& engine, const std::string& path,
                         {{640.f,320.f},64.f,64.f});
                 entities.AddComponent(
                     entity, ECSEngine::SpawnComponent{
-                        entity,"star",star,60,90,100
+                        entity,"star",star,60,2500,100
                     });
             }
         }
@@ -209,21 +209,6 @@ int main(int argc, char* argv[]) {
 
     const auto playerSprite = engine.GetSpriteManager().RegisterTexture(gResourcePath+"spritesheet-characters-default.png", {{0.f,0.f},128.f,128.f});
     em.AddComponent(player,ECSEngine::SpriteComponent{playerSprite,{{0.f,0.f},64.f,64.f},true,1.0f});
-
-    // Extra collectible beyond the first major wall
-    const auto starSprite = engine.GetSpriteManager().RegisterTexture(
-        gResourcePath + "spritesheet-tiles-default.png",
-        {{640.f, 320.f}, 64.f, 64.f}
-    );
-    const auto extraStar=em.CreateEntity("star");
-    em.AddComponent(extraStar, ECSEngine::LocationComponent{{2050.f,125.f}});
-    em.AddComponent(extraStar, ECSEngine::MovementComponent{{0.f,0.f}});
-
-    ECSEngine::CollisionComponent starHit{};
-    starHit.collisionBox={{0.f,0.f},64.f,64.f};
-    starHit.previousCollisionBox={{2050.f,125.f},64.f,64.f};
-    em.AddComponent(extraStar,starHit);
-    em.AddComponent(extraStar,ECSEngine::SpriteComponent{starSprite,{{0.f,0.f},64.f,64.f},true,1.0f});
 
     // Setup score component
     ECSEngine::ScoreComponent score{};

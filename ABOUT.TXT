@@ -1,4 +1,12 @@
-This implementation was done by Kieran Alexander and Zaima Masaba (all managers, components, systems, and gameplay behaviour). 
+This implementation breakdown: 
+- Kieran Alexander: all managers, components, and gameplay behaviours. 
+- Zaima Masaba: Systems (spawn, collision, camera, sprite, gravity), main.cpp (asset integration)
+
+For project part 3: 
+- Kieran Alexander: Shaders, parallax effect, singular sprite sheet
+
+
+
 
 No external code sources were used for this project. 
 
