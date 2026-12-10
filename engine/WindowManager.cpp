@@ -77,8 +77,8 @@ Point2D WindowManager::WindowToWorld(const Point2D& pt) const
 /// @return Returns Rect in window coordinates. 
 Rect WindowManager::WorldToWindow(const Rect& rect, float mParallaxScale) const
 {
-    return Rect{{(rect.topLeft.x - (mWorldCenter.x - ((mWindow->getSize().x * 0.5f) * mWorldUnitsPerPixel))) / mWorldUnitsPerPixel,
-                  (rect.topLeft.y - (mWorldCenter.y - ((mWindow->getSize().y * 0.5f) * mWorldUnitsPerPixel))) / mWorldUnitsPerPixel}, 
+    return Rect{{(rect.topLeft.x - ((mWorldCenter.x * mParallaxScale) - ((mWindow->getSize().x * 0.5f) * mWorldUnitsPerPixel))) / mWorldUnitsPerPixel,
+                  (rect.topLeft.y - ((mWorldCenter.y) - ((mWindow->getSize().y * 0.5f) * mWorldUnitsPerPixel))) / mWorldUnitsPerPixel}, 
                   rect.width / mWorldUnitsPerPixel, rect.height / mWorldUnitsPerPixel};
 }
 
@@ -87,8 +87,8 @@ Rect WindowManager::WorldToWindow(const Rect& rect, float mParallaxScale) const
 /// @return Returns Point2D in window coordinates. 
 Point2D WindowManager::WorldToWindow(const Point2D& pt, float mParallaxScale) const
 {
-    return {(pt.x - (mWorldCenter.x - ((mWindow->getSize().x * 0.5f) * mWorldUnitsPerPixel))) / mWorldUnitsPerPixel, 
-            (pt.y - (mWorldCenter.y - ((mWindow->getSize().y * 0.5f) * mWorldUnitsPerPixel))) / mWorldUnitsPerPixel};
+    return {(pt.x - ((mWorldCenter.x * mParallaxScale) - ((mWindow->getSize().x * 0.5f) * mWorldUnitsPerPixel))) / mWorldUnitsPerPixel, 
+            (pt.y - ((mWorldCenter.y) - ((mWindow->getSize().y * 0.5f) * mWorldUnitsPerPixel))) / mWorldUnitsPerPixel};
 }
 
 /// @brief Sets the center of the camera in world coordinates given a world point and a screen point (in window coordinates). 
@@ -145,6 +145,6 @@ float WindowManager::WindowToWorld(float x) const { return x * mWorldUnitsPerPix
 /// @brief Given a float x, converts this calue, given in world units, to window units. 
 /// @param x 
 /// @return Returns a float value in window units. 
-float WindowManager::WorldToWindow(float x, float mParallaxScale) const { return x / mWorldUnitsPerPixel; }
+float WindowManager::WorldToWindow(float x) const { return x / mWorldUnitsPerPixel; }
 
 }  // namespace ECSEngine

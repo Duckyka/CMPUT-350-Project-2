@@ -43,7 +43,7 @@ using Engine = ECSEngine::ECSEngine<COMPONENTS>;
  * The prompt and evaluation are documented in ABOUT.TXT.
  */
 void LoadMap(Engine& engine, const std::string& path,  
-             const std::string& file) {
+             const std::string& file, float parallax = 1.0f) {
     std::ifstream input(path + file);
     if (!input)
         throw std::runtime_error("Missing map: " + path + file);
@@ -127,10 +127,11 @@ void LoadMap(Engine& engine, const std::string& path,
 
             entities.AddComponent(
                 entity, ECSEngine::LocationComponent{position});
+            
             entities.AddComponent(
                 entity, ECSEngine::SpriteComponent{
                     found->second.sprite,
-                    {{0.f,0.f},float(tileW),float(tileH)},true
+                    {{0.f,0.f},float(tileW),float(tileH)},true, parallax, "", false, 0, 0, 1, 0, std::vector{found->second.sprite}
                 });
 
             if (dictionary == 2 &&
@@ -156,7 +157,7 @@ void LoadMap(Engine& engine, const std::string& path,
                         {{640.f,320.f},64.f,64.f});
                 entities.AddComponent(
                     entity, ECSEngine::SpawnComponent{
-                        entity,"star",star,60,90,100
+                        entity,"star",star,60,2500,100
                     });
             }
         }
@@ -187,8 +188,9 @@ int main(int argc, char* argv[]) {
     shaderManager.RegisterShader(gResourcePath+"shader2.frag", "shader2");
 
     // Load maps
-    LoadMap(engine,gResourcePath,"sky.map");
-    LoadMap(engine,gResourcePath,"world.map");
+    LoadMap(engine,gResourcePath,"mountains.map", 0.2f);
+    LoadMap(engine,gResourcePath,"sky.map", 0.5f);
+    LoadMap(engine,gResourcePath,"world.map", 1.0f);
 
     // Place player
     auto& em = engine.GetEntityManager();
@@ -206,22 +208,8 @@ int main(int argc, char* argv[]) {
     em.AddComponent(player,playerHit);
 
     const auto playerSprite = engine.GetSpriteManager().RegisterTexture(gResourcePath+"spritesheet-characters-default.png", {{0.f,0.f},128.f,128.f});
-    em.AddComponent(player,ECSEngine::SpriteComponent{playerSprite,{{0.f,0.f},64.f,64.f},true,1.0f});
-
-    // Extra collectible beyond the first major wall
-    const auto starSprite = engine.GetSpriteManager().RegisterTexture(
-        gResourcePath + "spritesheet-tiles-default.png",
-        {{640.f, 320.f}, 64.f, 64.f}
-    );
-    const auto extraStar=em.CreateEntity("star");
-    em.AddComponent(extraStar, ECSEngine::LocationComponent{{2050.f,125.f}});
-    em.AddComponent(extraStar, ECSEngine::MovementComponent{{0.f,0.f}});
-
-    ECSEngine::CollisionComponent starHit{};
-    starHit.collisionBox={{0.f,0.f},64.f,64.f};
-    starHit.previousCollisionBox={{2050.f,125.f},64.f,64.f};
-    em.AddComponent(extraStar,starHit);
-    em.AddComponent(extraStar,ECSEngine::SpriteComponent{starSprite,{{0.f,0.f},64.f,64.f},true,1.0f});
+    const auto playerSprite1 = engine.GetSpriteManager().RegisterTexture(gResourcePath+"spritesheet-characters-default.png", {{0.f,128.f},128.f,128.f});
+    em.AddComponent(player,ECSEngine::SpriteComponent{playerSprite,{{0.f,0.f},64.f,64.f},true,1.0f,"",true, 10, 0, 2, 0, std::vector{playerSprite, playerSprite1}});
 
     // Setup score component
     ECSEngine::ScoreComponent score{};
@@ -229,7 +217,7 @@ int main(int argc, char* argv[]) {
     for (int i=0; i<3; ++i) {
         const auto id=em.CreateEntity("score digit"); 
         score.digitID[2-i]=id;
-        em.AddComponent(id,ECSEngine::SpriteComponent{score.digitTextureID[0], {{16.f+float(i)*32.f,16.f},32.f,32.f},false, 1.0f});//, "shader2"});
+        em.AddComponent(id,ECSEngine::SpriteComponent{score.digitTextureID[0], {{16.f+float(i)*32.f,16.f},32.f,32.f},false, 1.0f, "shader2"});
     }
     const auto scoreEntity=em.CreateEntity("score");
     em.AddComponent(scoreEntity,score);

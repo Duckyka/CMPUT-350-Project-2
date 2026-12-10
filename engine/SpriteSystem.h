@@ -3,6 +3,7 @@
 #include <bitset>
 #include <unordered_map>
 #include <chrono>
+#include <algorithm>
 
 #include "CameraComponent.h"
 #include "EntityManager.h"
@@ -18,6 +19,8 @@ namespace ECSEngine {
 /// @tparam ...Components 
 template <typename... Components>
 class SpriteSystem : public System<Components...> {
+private: 
+    const std::chrono::steady_clock::time_point mStartTime = std::chrono::steady_clock::now();
 public:
     const std::string& GetName() const override {
         static std::string name("SpriteSystem");
@@ -26,6 +29,12 @@ public:
 
     tSystemReturn Run(EngineView<Components...>* engine) override
     {
+        const auto now = std::chrono::steady_clock::now();
+        const std::chrono::duration<float, std::milli> elapsedMs = now - mStartTime;
+
+        constexpr float cyclePeriodMs = 3000.0f;
+        const float normalizedTime = std::fmod(elapsedMs.count(), cyclePeriodMs) / cyclePeriodMs;
+
         auto& entityManager = engine->GetEntityManager(); // get the entity manager
         auto& spriteStorage = entityManager.template GetComponentStorage<SpriteComponent>();
         auto& locations = entityManager.template  GetComponentStorage<LocationComponent>();
@@ -36,6 +45,28 @@ public:
         {
             if (spriteStorage.mValid[i] != 0) {
                 SpriteComponent& sprite = spriteStorage.mStorage[i];
+
+                if (sprite.frameNum > 1)
+                {
+                    if (sprite.frameCounterCurr == sprite.frameCounterMax)
+                    {
+                        sprite.frameCounterCurr = 0;
+                        if (sprite.spriteIndex == (sprite.frameNum - 1))
+                        {
+                            sprite.spriteIndex = 0;
+                            sprite.textureID = sprite.mSpriteList.at(sprite.spriteIndex);
+                        }
+                        else
+                        {
+                            sprite.spriteIndex++;
+                            sprite.textureID = sprite.mSpriteList.at(sprite.spriteIndex);
+                        }
+                    }
+                }
+
+                std::cout << sprite.spriteIndex << "\n"; //DO NOT REMOVE THIS LINE, IT FIXES THE FRAMERATE ISSUE FOR SOME REASON
+
+
                 sf::Sprite spriteObject = engine->GetSpriteManager().GetSprite(sprite.textureID);
                 Rect bounds = sprite.bounds;  //copy box
                 if (i < locations.mValid.size() && locations.mValid[i]) {  //if location valid
@@ -51,13 +82,14 @@ public:
                 spriteObject.setScale(sf::Vector2f(bounds.width / local.size.x, bounds.height / local.size.y)); //scale sprite
                 if (sprite.shaderName != "")    //draw sprite
                 {
-                    // auto& shader = shaderManager.GetShader(sprite.shaderName);
-                    // std::chrono::duration<float> duration = std::chrono::duration_cast<std::chrono::microseconds>(std::chrono::steady_clock::now() - engine->GetStartTime());
-                    // shader->setUniform("u_resolution", sf::Glsl::Vec2{sprite.bounds});
-                    // shader->setUniform("u_time", duration);
-                    window.GetWindow()->draw(spriteObject, shaderManager.GetShader(sprite.shaderName));
+                    sf::Shader* shader = shaderManager.GetShader(sprite.shaderName);
+                    shader->setUniform("u_time", normalizedTime);
+                    shader->setUniform("spriteTexture", sf::Shader::CurrentTexture);
+                    window.GetWindow()->draw(spriteObject, shader);
                 }
                 else { window.GetWindow()->draw(spriteObject); } //draw sprite
+
+                sprite.frameCounterCurr++;
             } } 
     return kContinue; }
 };
