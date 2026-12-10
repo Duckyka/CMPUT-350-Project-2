@@ -69,6 +69,7 @@ public:
                 sprite.parallaxScale = 1.0f;
                 sprite.shaderName = "shader1";
                 entityManager.template AddComponent<>(star, sprite);  // add sprite component
+                sprite.mSpriteList.push_back(spawnStorage.spawnTextureID);
             }
         }
     return kContinue; } //engine

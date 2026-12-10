@@ -131,7 +131,7 @@ void LoadMap(Engine& engine, const std::string& path,
             entities.AddComponent(
                 entity, ECSEngine::SpriteComponent{
                     found->second.sprite,
-                    {{0.f,0.f},float(tileW),float(tileH)},true, parallax
+                    {{0.f,0.f},float(tileW),float(tileH)},true, parallax, "", false, 0, 0, 1, 0, std::vector{found->second.sprite}
                 });
 
             if (dictionary == 2 &&
@@ -208,7 +208,8 @@ int main(int argc, char* argv[]) {
     em.AddComponent(player,playerHit);
 
     const auto playerSprite = engine.GetSpriteManager().RegisterTexture(gResourcePath+"spritesheet-characters-default.png", {{0.f,0.f},128.f,128.f});
-    em.AddComponent(player,ECSEngine::SpriteComponent{playerSprite,{{0.f,0.f},64.f,64.f},true,1.0f});
+    const auto playerSprite1 = engine.GetSpriteManager().RegisterTexture(gResourcePath+"spritesheet-characters-default.png", {{0.f,128.f},128.f,128.f});
+    em.AddComponent(player,ECSEngine::SpriteComponent{playerSprite,{{0.f,0.f},64.f,64.f},true,1.0f,"",true, 10, 0, 2, 0, std::vector{playerSprite, playerSprite1}});
 
     // Setup score component
     ECSEngine::ScoreComponent score{};

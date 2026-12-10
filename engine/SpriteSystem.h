@@ -3,6 +3,7 @@
 #include <bitset>
 #include <unordered_map>
 #include <chrono>
+#include <algorithm>
 
 #include "CameraComponent.h"
 #include "EntityManager.h"
@@ -44,6 +45,28 @@ public:
         {
             if (spriteStorage.mValid[i] != 0) {
                 SpriteComponent& sprite = spriteStorage.mStorage[i];
+
+                if (sprite.frameNum > 1)
+                {
+                    if (sprite.frameCounterCurr == sprite.frameCounterMax)
+                    {
+                        sprite.frameCounterCurr = 0;
+                        if (sprite.spriteIndex == (sprite.frameNum - 1))
+                        {
+                            sprite.spriteIndex = 0;
+                            sprite.textureID = sprite.mSpriteList.at(sprite.spriteIndex);
+                        }
+                        else
+                        {
+                            sprite.spriteIndex++;
+                            sprite.textureID = sprite.mSpriteList.at(sprite.spriteIndex);
+                        }
+                    }
+                }
+
+                std::cout << sprite.spriteIndex << "\n"; //DO NOT REMOVE THIS LINE, IT FIXES THE FRAMERATE ISSUE FOR SOME REASON
+
+
                 sf::Sprite spriteObject = engine->GetSpriteManager().GetSprite(sprite.textureID);
                 Rect bounds = sprite.bounds;  //copy box
                 if (i < locations.mValid.size() && locations.mValid[i]) {  //if location valid
@@ -65,6 +88,8 @@ public:
                     window.GetWindow()->draw(spriteObject, shader);
                 }
                 else { window.GetWindow()->draw(spriteObject); } //draw sprite
+
+                sprite.frameCounterCurr++;
             } } 
     return kContinue; }
 };
