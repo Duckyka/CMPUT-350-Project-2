@@ -3,7 +3,8 @@ This implementation breakdown:
 - Zaima Masaba: Systems (spawn, collision, camera, sprite, gravity), main.cpp (asset integration)
 
 For project part 3: 
-- Kieran Alexander: Shaders, parallax effect, singular sprite sheet
+- Kieran Alexander: Shaders, parallax effect, singular sprite sheet, animated sprites, bug fixing + code maintainance
+- Zaima Masaba: 
 
 
 
