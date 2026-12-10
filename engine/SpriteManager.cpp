@@ -4,7 +4,7 @@ namespace ECSEngine {
 
     SpriteManager::SpriteManager()
     {
-        sf::Image blankSheet({4096, 4096}, sf::Color::Transparent);
+        sf::Image blankSheet({8192, 8192}, sf::Color::Transparent);
         if (!mTexture.loadFromImage(blankSheet))
         {
             throw std::runtime_error("Master sprite sheet failed to load.");
