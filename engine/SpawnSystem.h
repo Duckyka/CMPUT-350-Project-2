@@ -53,6 +53,8 @@ public:
                 float moveY = sin(direction) * speed; //vertical movement
                 MovementComponent movement{{moveX, moveY}}; // create movement
                 entityManager.template AddComponent<MovementComponent>(star, movement); // add movement to the star
+                GravityComponent gravity{{0.0f, 1.25f}, 10};
+                entityManager.template AddComponent<GravityComponent>(star, gravity);
                 CollisionComponent Collision{}; // create collision for the star
                 Collision.staticEntity = false; // star moves
                 Collision.doesDamage = false;  // does not do damage

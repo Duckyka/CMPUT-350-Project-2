@@ -157,7 +157,7 @@ void LoadMap(Engine& engine, const std::string& path,
                         {{640.f,320.f},64.f,64.f});
                 entities.AddComponent(
                     entity, ECSEngine::SpawnComponent{
-                        entity,"star",star,60,2500,100
+                        entity,"star",star,60,100,100
                     });
             }
         }
