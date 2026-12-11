@@ -18,11 +18,11 @@ public:
     /// @brief Checks collisions between valid entities each frame.
     ///        Resolves collisions between moving and static objects,
     ///        updates ground and wall contact flags, and handles star collection.
-    /// @param engine Pointer to the engine containing the entity components.
+    /// @param scene Pointer to the scene containing the entity components.
     /// @return kContinue after processing collisions.
-    tSystemReturn Run(EngineView<Components...>* engine) override
+    tSystemReturn Run(EngineView<Components...>*, SceneView<Components...>* scene) override
     { 
-        auto& entities = engine->GetEntityManager(); 
+        auto& entities = scene->GetEntityManager(); 
         auto& collisions = entities.template GetComponentStorage<CollisionComponent>();
         auto& locations = entities.template GetComponentStorage<LocationComponent>();
         auto& movements = entities.template GetComponentStorage<MovementComponent>();
@@ -114,7 +114,7 @@ public:
                             break;
                         }
                     }
-                    engine->GetSoundManager().GetSound("star");
+                    scene->GetSoundManager().GetSound("star");
                     entities.RemoveEntity(star);
                     continue;
                 }
@@ -164,7 +164,14 @@ public:
                 }
 
                 auto& collision = collisions.mStorage[d];
-
+    
+                if (player(d) && collisions.mStorage[s].doesDamage && entities.template HasComponent<RespawnComponent>(d)) { //hazard respawn
+                    locations.mStorage[d].loc = entities.template GetComponent<RespawnComponent>(d).loc;
+                    if (moving(d)) movements.mStorage[d].velocity = {0.f, 0.f};
+                    collision.onGround = collision.onCeiling = collision.onLeftWall = collision.onRightWall = 0;
+                    collision.previousCollisionBox = bounds(d);
+                    continue;
+                }
                 const Rect dynamic = bounds(d);
                 const Rect solid = bounds(s);
                 const Rect previous = collision.previousCollisionBox;
@@ -218,7 +225,7 @@ public:
                         locations.mStorage[d].loc.y = solid.topLeft.y - collision.collisionBox.topLeft.y - collision.collisionBox.height;
                         collision.onGround = 1;
                         if (player(d) && !wasGrounded[d]) {
-                            engine->GetSoundManager().GetSound("land");
+                            scene->GetSoundManager().GetSound("land");
                             wasGrounded[d]=true;
                         }
                     } 
@@ -258,7 +265,7 @@ public:
                     if (player(d) && moving(d)) {
                         if (movements.mStorage[d].velocity.y > 0) {
                             if (wasOnWall[d] == false) {
-                                engine->GetSoundManager().GetSound("wall");
+                                scene->GetSoundManager().GetSound("wall");
                                 wasOnWall[d] = true;
                             }
                         }

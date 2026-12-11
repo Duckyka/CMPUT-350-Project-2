@@ -11,8 +11,8 @@ public:
         return name;
     }
     /// @brief Adds each valid entity's velocity to its current location.
-    tSystemReturn Run(EngineView<Components...>* engine) override {  
-        auto& entityManager = engine->GetEntityManager(); // get the entity manager
+    tSystemReturn Run(EngineView<Components...>*, SceneView<Components...>* scene) override {
+        auto& entityManager = scene->GetEntityManager(); // get the entity manager
         auto& locations = entityManager.template GetComponentStorage<LocationComponent>(); //get location compoment
         auto& movements = entityManager.template GetComponentStorage<MovementComponent>(); //get movement component
         for (size_t i = 0; i < locations.mStorage.size(); i++) {

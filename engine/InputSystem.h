@@ -26,18 +26,20 @@ public:
         return name;
     }
 
-    tSystemReturn Run(EngineView<Components...>* engine) override
+    tSystemReturn Run(EngineView<Components...>* engine, SceneView<Components...>* scene) override
     {
-        auto& componentStorage = engine->GetEntityManager().template GetComponentStorage<InputComponent>();
+        auto& componentStorage = scene->GetEntityManager().template GetComponentStorage<InputComponent>();
         for (size_t i = 0; i < componentStorage.mStorage.size(); i++)
         {
             if (componentStorage.mValid[i] != 0)
             {
+                componentStorage.mStorage[i].keydown = engine->GetKeydown();
+                componentStorage.mStorage[i].lastKeydown = engine->GetLastKeydown();
                 const auto& keydown = componentStorage.mStorage[i].keydown;
                 const auto& lastKeydown = componentStorage.mStorage[i].lastKeydown;
                 EntityID entity = componentStorage.mStorage[i].entity;
-                auto& movements = engine->GetEntityManager().template GetComponentStorage<MovementComponent>();
-                auto& collisions = engine->GetEntityManager().template GetComponentStorage<CollisionComponent>();
+                auto& movements = scene->GetEntityManager().template GetComponentStorage<MovementComponent>();
+                auto& collisions = scene->GetEntityManager().template GetComponentStorage<CollisionComponent>();
 
                 if (entity >= movements.mValid.size() || !movements.mValid[entity] || entity >= collisions.mValid.size() || !collisions.mValid[entity])  continue;
 
@@ -120,7 +122,7 @@ public:
                 if (keydown[Key::Z] && !lastKeydown[Key::Z]) { 
                     if (mCollisionComp.onGround) {
                         mMovementComp.velocity.y = -kJumpVelocity;
-                        engine->GetSoundManager().GetSound("jump");
+                        scene->GetSoundManager().GetSound("jump");
                     }
                     else if (mMovementComp.velocity.y > 0.f && (mCollisionComp.onLeftWall || mCollisionComp.onRightWall)) {
                         mMovementComp.velocity.y = -kJumpVelocity;
@@ -128,7 +130,7 @@ public:
                             mMovementComp.velocity.x = kMaxRunVelocity;}
                         else {
                             mMovementComp.velocity.x = -kMaxRunVelocity;}
-                        engine->GetSoundManager().GetSound("jump");
+                        scene->GetSoundManager().GetSound("jump");
                     }
                 }
 

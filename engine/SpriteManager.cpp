@@ -42,6 +42,10 @@ SpriteID SpriteManager::RegisterTexture(const std::string& texturePath, const Re
     int paddedHeight = height + padding;
 
     const sf::Vector2u sheetSize = mTexture.getSize();
+    if (paddedWidth > static_cast<int>(sheetSize.x))
+    {
+        throw std::runtime_error("Sprite sheet is out of space.");
+    }
 
     if (mColMinX + paddedWidth > static_cast<int>(sheetSize.x))
     {
@@ -49,7 +53,7 @@ SpriteID SpriteManager::RegisterTexture(const std::string& texturePath, const Re
         mRowMinY = mRowMaxY;
     }
 
-    if (mRowMaxY = paddedHeight > static_cast<int>(sheetSize.y))
+    if (mRowMinY + paddedHeight > static_cast<int>(sheetSize.y)) //if (mRowMaxY = paddedHeight > static_cast<int>(sheetSize.y))
     {
         throw std::runtime_error("Sprite sheet is out of space.");
     }
@@ -61,41 +65,26 @@ SpriteID SpriteManager::RegisterTexture(const std::string& texturePath, const Re
         throw std::runtime_error("Failed to copy sprite from: " + texturePath);
     }
 
-    mTexture.update(subImage, sf::Vector2u(static_cast<unsigned int>(mColMinX), static_cast<unsigned int>(mRowMaxY)));
+    //mTexture.update(subImage, sf::Vector2u(static_cast<unsigned int>(mColMinX), static_cast<unsigned int>(mRowMaxY)));
+    mTexture.update(subImage, sf::Vector2u(static_cast<unsigned int>(mColMinX), static_cast<unsigned int>(mRowMinY)));
 
     sf::Sprite sprite(mTexture);
-    sprite.setTextureRect(sf::IntRect({mColMinX, mRowMaxY}, {width, height}));
+    //sprite.setTextureRect(sf::IntRect({mColMinX, mRowMaxY}, {width, height}));
+    sprite.setTextureRect(sf::IntRect({mColMinX, mRowMinY}, {width, height}));
     mSprites.push_back(std::move(sprite));
 
     mColMinX += paddedWidth;
     mRowMaxY = std::max(mRowMaxY, mRowMinY + paddedHeight);
 
     return mSprites.size() - 1;
-    
-    // auto seen_string = mTextures.find(texturePath);
-    // if (seen_string != mTextures.end())
-    // {
-    //     sf::Sprite sprite(seen_string->second);
-    //     sprite.setTextureRect(sf::IntRect({static_cast<int>(sourceRect.topLeft.x), static_cast<int>(sourceRect.topLeft.y)}, {static_cast<int>(sourceRect.width), static_cast<int>(sourceRect.height)}));  //compile error
-    //     mSprites.push_back(sprite);
-    //     return mSprites.size() - 1;
-    // }
-    // else
-    // {
-    //     sf::Texture texture(texturePath);
-    //     mTextures.insert({texturePath, texture});
-    //     sf::Sprite sprite(mTextures.at(texturePath)); //texture not found error
-    //     sprite.setTextureRect(sf::IntRect({static_cast<int>(sourceRect.topLeft.x), static_cast<int>(sourceRect.topLeft.y)}, {static_cast<int>(sourceRect.width), static_cast<int>(sourceRect.height)}));  //compile error
-    //     mSprites.push_back(sprite);
-    //     return mSprites.size() - 1;
-    // }
 }
 
 /// @brief Returns a reference to the given spriteID from the list mSprites. 
 /// @param id 
 /// @return Returns a sprite reference. 
 sf::Sprite& SpriteManager::GetSprite(SpriteID id) {
-    assert(mSprites.size() >= id);
+    //assert(mSprites.size() >= id);
+    assert(id < mSprites.size());
     return mSprites.at(id);
 }
 

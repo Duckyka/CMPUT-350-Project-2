@@ -10,7 +10,8 @@ namespace ECSEngine {
 /// @param title 
 WindowManager::WindowManager(unsigned int width, unsigned int height, const std::string& title)
 : mWindow(std::make_shared<sf::RenderWindow>(sf::VideoMode({width, height}), title)), mWorldCenter(0.f, 0.f), mWorldUnitsPerPixel(1.f) {}
-
+WindowManager::WindowManager(const std::shared_ptr<sf::RenderWindow>& window) 
+: mWindow(window), mWorldCenter(0.f, 0.f), mWorldUnitsPerPixel(1.f) {}
 /// @brief Gets the RenderWindow stored in mWindow. 
 /// @return Returns a shared pointer to a renderWindow. 
 std::shared_ptr<sf::RenderWindow> WindowManager::GetWindow() const { return mWindow; }

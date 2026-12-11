@@ -12,9 +12,9 @@ public:
         return name;
     }
 
-    tSystemReturn Run(EngineView<Components...>* engine) override
+    tSystemReturn Run(EngineView<Components...>*, SceneView<Components...>* scene) override
     {   
-        auto& entityManager = engine->GetEntityManager(); // get the entity manager
+        auto& entityManager = scene->GetEntityManager(); // get the entity manager
         auto& componentStorage = entityManager.template GetComponentStorage<ScoreComponent>(); //get scores
         auto& sprites = entityManager.template GetComponentStorage<SpriteComponent>(); //get sprites
         for (size_t i = 0; i < componentStorage.mStorage.size(); i++) //loop through scores

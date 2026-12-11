@@ -12,6 +12,8 @@
 #include "SystemManager.h"
 #include <SFML/Graphics/Sprite.hpp>
 #include <SFML/Graphics/Texture.hpp>
+#include <SFML/Graphics/VertexArray.hpp>
+#include <SFML/Graphics/RenderStates.hpp>
 
 namespace ECSEngine {
 
@@ -27,7 +29,7 @@ public:
         return name;
     }
 
-    tSystemReturn Run(EngineView<Components...>* engine) override
+    tSystemReturn Run(EngineView<Components...>*, SceneView<Components...>* scene) override
     {
         const auto now = std::chrono::steady_clock::now();
         const std::chrono::duration<float, std::milli> elapsedMs = now - mStartTime;
@@ -35,12 +37,30 @@ public:
         constexpr float cyclePeriodMs = 3000.0f;
         const float normalizedTime = std::fmod(elapsedMs.count(), cyclePeriodMs) / cyclePeriodMs;
 
-        auto& entityManager = engine->GetEntityManager(); // get the entity manager
+        auto& entityManager = scene->GetEntityManager(); // get the entity manager
         auto& spriteStorage = entityManager.template GetComponentStorage<SpriteComponent>();
         auto& locations = entityManager.template  GetComponentStorage<LocationComponent>();
-        auto& window = engine->GetWindowManager();
-        auto& shaderManager = engine->GetShaderManager();
-        
+        auto& window = scene->GetWindowManager();
+        auto& shaderManager = scene->GetShaderManager();
+        sf::VertexArray batch(sf::PrimitiveType::Triangles);
+        std::string batchShaderName;
+
+        auto drawBatch = [&]() {
+            if (batch.getVertexCount() == 0) return;
+
+            sf::RenderStates states;
+            states.texture = &scene->GetSpriteManager().GetTexture();
+
+            if (!batchShaderName.empty()) {
+                sf::Shader* shader = shaderManager.GetShader(batchShaderName);
+                shader->setUniform("u_time", normalizedTime);
+                shader->setUniform("spriteTexture", sf::Shader::CurrentTexture);
+                states.shader = shader;
+            }
+
+            window.GetWindow()->draw(batch, states);
+            batch.clear();
+        };
         for (size_t i = 0; i < spriteStorage.mStorage.size(); i++)
         {
             if (spriteStorage.mValid[i] != 0) {
@@ -64,10 +84,10 @@ public:
                     }
                 }
 
-                std::cout << sprite.spriteIndex << "\n"; //DO NOT REMOVE THIS LINE, IT FIXES THE FRAMERATE ISSUE FOR SOME REASON
+                //std::cout << sprite.spriteIndex << "\n"; //DO NOT REMOVE THIS LINE, IT FIXES THE FRAMERATE ISSUE FOR SOME REASON
 
 
-                sf::Sprite spriteObject = engine->GetSpriteManager().GetSprite(sprite.textureID);
+                sf::Sprite spriteObject = scene->GetSpriteManager().GetSprite(sprite.textureID);
                 Rect bounds = sprite.bounds;  //copy box
                 if (i < locations.mValid.size() && locations.mValid[i]) {  //if location valid
                     bounds.topLeft.x += locations.mStorage[i].loc.x;    //add x coord
@@ -78,20 +98,38 @@ public:
                 }
                 const auto local = spriteObject.getLocalBounds(); //get sprite bounds
                 if (local.size.x <= 0.f || local.size.y <= 0.f) continue; //if invalid, skip
-                spriteObject.setPosition(sf::Vector2f(bounds.topLeft.x, bounds.topLeft.y)); //set pos of sprite
-                spriteObject.setScale(sf::Vector2f(bounds.width / local.size.x, bounds.height / local.size.y)); //scale sprite
-                if (sprite.shaderName != "")    //draw sprite
-                {
-                    sf::Shader* shader = shaderManager.GetShader(sprite.shaderName);
-                    shader->setUniform("u_time", normalizedTime);
-                    shader->setUniform("spriteTexture", sf::Shader::CurrentTexture);
-                    window.GetWindow()->draw(spriteObject, shader);
+                                if (sprite.shaderName != batchShaderName) {
+                    drawBatch();
+                    batchShaderName = sprite.shaderName;
                 }
-                else { window.GetWindow()->draw(spriteObject); } //draw sprite
+
+                const auto textureRect = spriteObject.getTextureRect();
+                // Screen-space coordinates
+                const float x = bounds.topLeft.x;
+                const float y = bounds.topLeft.y;
+                const float right = x + bounds.width;
+                const float bottom = y + bounds.height;
+                // Shared sprite sheet coordinates
+                const float u = static_cast<float>(textureRect.position.x);
+                const float v = static_cast<float>(textureRect.position.y);
+                const float uRight = u + textureRect.size.x;
+                const float vBottom = v + textureRect.size.y;
+                // First triangle
+                batch.append({{x, y}, sf::Color::White, {u, v}});
+                batch.append({{x, bottom}, sf::Color::White, {u, vBottom}});
+                batch.append({{right, bottom}, sf::Color::White, {uRight, vBottom}});
+                // Second triangle
+                batch.append({{x, y}, sf::Color::White, {u, v}});
+                batch.append({{right, bottom}, sf::Color::White, {uRight, vBottom}});
+                batch.append({{right, y}, sf::Color::White, {uRight, v}});
 
                 sprite.frameCounterCurr++;
-            } } 
-    return kContinue; }
+            }
+        }
+
+        drawBatch();
+        return kContinue;
+    }
 };
 
 }  // namespace ECSEngine

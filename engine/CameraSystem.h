@@ -20,7 +20,13 @@ struct ContactInfo {         //record player sides touching
     bool ground = false;
     bool ceiling = false;
 };
-
+/// @brief Updates the camera position to follow the player horizontally.
+///        Uses soft and hard exclusion zones to determine whether the
+///        camera should move gradually or immediately. Supports camera
+///        shaking when the player makes new contact with the ground,
+///        ceiling or walls. Stores previous collision states to detect
+///        new contacts and updates the window's world center.
+/// @tparam Components Component types used by the engine.
 template <typename... Components>
 class CameraSystem : public System<Components...> {
 public:
@@ -29,9 +35,9 @@ public:
         return name;
     }
 
-tSystemReturn Run(EngineView<Components...>* engine) override {
-    auto& entities = engine->GetEntityManager();
-    auto& window = engine->GetWindowManager();
+tSystemReturn Run(EngineView<Components...>*, SceneView<Components...>* scene) override {
+    auto& entities = scene->GetEntityManager();
+    auto& window = scene->GetWindowManager();
     auto& cameras = entities.template GetComponentStorage<CameraComponent>();
     auto& followers = entities.template GetComponentStorage<CameraFollower>();
     auto& locations = entities.template GetComponentStorage<LocationComponent>();

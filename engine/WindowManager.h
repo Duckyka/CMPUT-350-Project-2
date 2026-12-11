@@ -1,16 +1,21 @@
 #pragma once
 
 #include <unordered_map>
-
+#include <memory>
 #include "MathUtil.h"
 #include <SFML/Graphics.hpp>
 #include <SFML/Window.hpp>
 
 namespace ECSEngine {
-
+/// @brief Manages the render window and camera settings for the engine.
+///        Provides functions to change the camera position and world
+///        scale, convert between world and window coordinates, and
+///        apply parallax scaling. Also provides functions for drawing
+///        rectangles and rectangle outlines for debugging purposes.
 class WindowManager {
 public:
     WindowManager(unsigned int width, unsigned int height, const std::string &title);
+	explicit WindowManager(const std::shared_ptr<sf::RenderWindow>& window);////////////
 	~WindowManager() = default;
 	std::shared_ptr<sf::RenderWindow> GetWindow() const;
 

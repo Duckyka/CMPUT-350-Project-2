@@ -1,15 +1,55 @@
 This implementation breakdown: 
+Project 2:
 - Kieran Alexander: all managers, components, and gameplay behaviours. 
 - Zaima Masaba: Systems (spawn, collision, camera, sprite, gravity), main.cpp (asset integration)
 
 For project part 3: 
 - Kieran Alexander: Shaders, parallax effect, singular sprite sheet, animated sprites, bug fixing + code maintainance
-- Zaima Masaba: 
+- Zaima Masaba: Scene architecture, engine and SystemManager
+  integration, sprite atlas corrections, vertex-array rendering,
+  main menu, pause and victory screens, particle effects,
+  level progression, map design, hazard respawning, frame-rate
+  stabilization, compiler warning corrections and gameplay testing.
+
+No external code sources were used for this project.
+
+PROJECT 3 - IMPLEMENTATION NOTES
+
+The game contains five levels, each requiring the player to collect
+16 stars before advancing. The game includes a main menu, pause
+screen, gameplay scenes and a victory screen.
+
+The engine uses a scene stack, with each scene owning its managers
+and systems while sharing the rendering window. Sprites are stored
+in a shared texture and rendered using vertex arrays.
+
+The game supports three parallax layers, two shaders, animated
+sprites, particle effects, damaging obstacles and star spawners.
+The frame rate is limited to 60 FPS.
+
+Controls:
+Left/Right arrows - Move
+Z - Jump and wall jump
+C - Dash
+ESC - Pause and resume
+ENTER - Start game or exit victory screen
+
+Build and run:
+cmake --preset debug
+cmake --build build
+cd buildx
+./platformer/platformer
+
+AI Disclosure: Ai assisted-code in main.cpp which includes 
+-connecting the existing gameplay implementation to the new scene architecture,
+-implementing the new main menu, pause and victory screens, 
+-new particle effects, level progression
+
+Reflection:
+AI helped me implement the required Project 3 features. I used it to identify missing functionality, generate code snippets and review my implementation after each change. Although AI saved development time, its suggestions were not always correct or complete. I still had to spend considerable time reviewing code, fixing errors, compiling and testing gameplay. I also manually customized the world maps and menu appearance. Through this process, I gained a better understanding of scene management, system integration, particle effects, level progression and how the different engine components work together. AI was useful as a development and learning tool, but manual verification and debugging were still necessary to ensure the implementation worked correctly.
 
 
-
-
-No external code sources were used for this project. 
+Project 2 Notes:
 
 AI DIsclosure for platform/main.cpp
 

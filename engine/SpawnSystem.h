@@ -8,7 +8,13 @@
 #include <cstdlib>
 
 namespace ECSEngine {
-
+/// @brief Spawns star entities for each valid SpawnComponent when its
+///        spawn timer reaches zero and there are remaining spawns.
+///        Each star is created at the specified spawn location with
+///        a random movement direction, collision box and sprite.
+///        Updates the remaining spawn count and resets the timer
+///        after each successful spawn.
+/// @tparam Components Component types used by the engine.
 template <typename... Components>
 class SpawnSystem : public System<Components...> {
 public:
@@ -17,9 +23,9 @@ public:
         return name;
     }
 
-    tSystemReturn Run(EngineView<Components...>* engine) override
+    tSystemReturn Run(EngineView<Components...>*, SceneView<Components...>* scene) override
     {
-        auto& entityManager = engine->GetEntityManager(); // get the entity manager
+        auto& entityManager = scene->GetEntityManager(); // get the entity manager
         auto& spawnComponent = entityManager.template GetComponentStorage<SpawnComponent>(); //get spawn component
         const size_t count = spawnComponent.mStorage.size(); // get index length/size
         for (size_t i = 0; i < count; i++)
@@ -30,7 +36,7 @@ public:
                 auto& locations = entityManager.template GetComponentStorage<LocationComponent>();  // Get location components.
                 SpawnComponent spawnStorage = current; // copy before resize 
                 const EntityID source = spawnStorage.entityID;   //get spawner's entity ID.
-                auto& spriteManager = engine->GetSpriteManager(); // get the sprite manager
+                auto& spriteManager = scene->GetSpriteManager(); // get the sprite manager
                 const auto bounds = spriteManager.GetSprite(spawnStorage.spawnTextureID).getLocalBounds(); //star's sprite bounds
                 const float width = bounds.size.x;
                 const float height = bounds.size.y;

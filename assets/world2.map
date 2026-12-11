@@ -1,0 +1,31 @@
+dictionary 2
+n spritesheet-tiles-default.png 128 64 64 64 0 0 64 64
+U spritesheet-tiles-default.png 128 192 64 64 0 0 64 64
+H spritesheet-tiles-default.png 128 128 64 64 0 0 64 64
+S spritesheet-tiles-default.png 0 64 64 64 0 0 64 64
+T spritesheet-tiles-default.png 192 192 64 64 0 0 64 64
+o spritesheet-tiles-default.png 192 0 64 64 0 0 64 64
+x spritesheet-tiles-default.png 1024 960 64 64 -1 10 66 44
+( spritesheet-tiles-default.png 192 128 64 64 0 0 64 64
+) spritesheet-tiles-default.png 192 64 64 64 0 0 64 64
+X spritesheet-tiles-default.png 192 384 64 64 0 0 64 64
+[ spritesheet-tiles-default.png 192 320 64 64 0 0 64 64
+] spritesheet-tiles-default.png 192 256 64 64 0 0 64 64
+G spritesheet-tiles-default.png 640 320 64 64 8 8 48 48
+B spritesheet-tiles-default.png 1024 576 64 64 0 0 64 64
+> spritesheet-tiles-default.png 640 640 64 64 0 0 0 0
+map origin 0 0 tile 64 64 size 112 14
+H..............................n........................n...............................................B......H
+H..............................H........................H...............................................B......H
+H..............................H........................H...............................................B......H
+H..............................H........................H..........................................S....B......H
+H........G.....................H..........G.............H.....................G...................BBB...B......H
+H.......(T)..........G.........U.........(T)............U...................(TT)..........G....................H
+H...................(T)........x........................x................................BBBB..................H
+H....G..........G.........G...G.......G........G...........G....G........G........G............S......G........H
+H....n.().......n.........n..(TTT)...(T).......n.........(TT)...o........n........n....BBB....BBB....BBBB......H
+H....H..........H.........H....................H.........................H........H.....>......................H
+H....U..........U.........U....................U.........................U........U.............S..x......x..S.H
+H(TTTTTTTTTTTTTTTT)...(TTTTTTTTTTT)...(TTTTTTTTTTT)...(TTTTTTTTTTTT)...(TTTTTTTTTTTT)...BBBBBBBBBBBBBBBBBBBBBBBH
+H[XXXXXXXXXXXXXXXX]xxx[XXXXXXXXXXX]xxx[XXXXXXXXXXX]xxx[XXXXXXXXXXXX]xxx[XXXXXXXXXXXX]xxxBBBBBBBBBBBBBBBBBBBBBBBH
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx

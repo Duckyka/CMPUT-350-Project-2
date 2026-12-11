@@ -14,10 +14,10 @@ public:
     ///        the next collision check during this current frame. 
     /// @param engine 
     /// @return tSystemReturn state
-    tSystemReturn Run(EngineView<Components...>* engine) override
+    tSystemReturn Run(EngineView<Components...>*, SceneView<Components...>* scene) override
     {
-        auto& componentStorage = engine->GetEntityManager().template GetComponentStorage<CollisionComponent>();
-        auto& locations = engine->GetEntityManager().template GetComponentStorage<LocationComponent>();
+        auto& componentStorage = scene->GetEntityManager().template GetComponentStorage<CollisionComponent>();
+        auto& locations = scene->GetEntityManager().template GetComponentStorage<LocationComponent>();
         //copy the collision box and adds the entity's position to it.
         for (size_t i = 0; i < componentStorage.mStorage.size(); i++) //loops through all collision components
         {

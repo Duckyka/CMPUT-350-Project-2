@@ -10,9 +10,12 @@
 #include <SFML/Graphics/Texture.hpp>
 
 namespace ECSEngine {
-
-// The sprite rectangle is relative to the entity location in the world
-// This is only defined if an entity also has a LocationComponent.
+/// @brief Stores the information needed to draw and animate an entity's
+///        sprite, including its texture ID, bounds, coordinate space,
+///        parallax scale and shader name. The sprite rectangle is relative
+///        to the entity's location and requires a LocationComponent.
+///        Animated sprites use frame counters and a list of sprite IDs
+///        to keep track of the current animation frame.
 class SpriteComponent {
 public:
     SpriteID textureID;

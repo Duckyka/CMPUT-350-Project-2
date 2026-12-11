@@ -12,7 +12,11 @@
 namespace ECSEngine {
 
 using SpriteID = size_t;
-
+/// @brief Manages the textures and sprites used by the engine.
+///        Stores loaded images and registers sprites using a texture
+///        filepath and source rectangle. Each registered sprite is
+///        assigned a SpriteID which can be used to retrieve the sprite.
+///        Also provides access to the texture used by the sprites.
 class SpriteManager {
 public:
     SpriteManager();

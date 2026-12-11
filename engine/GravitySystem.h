@@ -14,9 +14,9 @@ public:
 	const std::string & GetName() const override
 	{ static std::string name("GravitySystem"); return name; }
 	
-	tSystemReturn Run(EngineView<Components...> *engine) override
+	tSystemReturn Run(EngineView<Components...>*, SceneView<Components...>* scene) override
 	{
-		auto& entityManager = engine->GetEntityManager(); //get entity for components
+		auto& entityManager = scene->GetEntityManager(); //get entity for components
 		auto& gravStorage = entityManager.template GetComponentStorage<GravityComponent>(); //gravity
 		auto& movements = entityManager.template GetComponentStorage<MovementComponent>();  //movement/velocity
 		auto& collisions = entityManager.template GetComponentStorage<CollisionComponent>(); //touching wall/ground
