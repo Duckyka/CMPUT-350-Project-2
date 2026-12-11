@@ -9,7 +9,7 @@ For project part 3:
   integration, sprite atlas corrections, vertex-array rendering,
   main menu, pause and victory screens, particle effects,
   level progression, map design, hazard respawning, frame-rate
-  stabilization, compiler warning corrections and gameplay testing.
+  stabilization, compiler warning corrections and gameplay testing. (AI generated code)
 
 No external code sources were used for this project.
 
@@ -40,7 +40,7 @@ cmake --build build
 cd buildx
 ./platformer/platformer
 
-AI Disclosure: Ai assisted-code in main.cpp which includes 
+AI Disclosure: Ai generated code in main.cpp which includes 
 -connecting the existing gameplay implementation to the new scene architecture,
 -implementing the new main menu, pause and victory screens, 
 -new particle effects, level progression
