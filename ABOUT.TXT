@@ -4,7 +4,7 @@ Project 2:
 - Zaima Masaba: Systems (spawn, collision, camera, sprite, gravity), main.cpp (asset integration)
 
 For project part 3: 
-- Kieran Alexander: Shaders, parallax effect, singular sprite sheet, animated sprites, bug fixing + code maintainance
+- Kieran Alexander: Shaders, parallax effect, singular sprite sheet, animated sprites, bug fixing + code maintainance (No AI use)
 - Zaima Masaba: Scene architecture, engine and SystemManager
   integration, sprite atlas corrections, vertex-array rendering,
   main menu, pause and victory screens, particle effects,
